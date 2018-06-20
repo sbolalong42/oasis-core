@@ -4,6 +4,7 @@ WORKDIR=${1:-$(pwd)}
 
 run_dummy_node_default() {
     ${WORKDIR}/target/debug/ekiden-node-dummy \
+        --random-beacon-backend dummy \
         --time-source mockrpc \
         --storage-backend dummy \
         &
