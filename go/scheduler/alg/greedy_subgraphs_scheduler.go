@@ -55,13 +55,6 @@ func (gs *GreedySubgraphsScheduler) NumDeferred() int {
 	return len(gs.inQueue)
 }
 
-// SubgraphOrder helper class for sorting subgraphs, highest cost first.
-type SubgraphOrder []*Subgraph
-
-func (a SubgraphOrder) Len() int           { return len(a) }
-func (a SubgraphOrder) Swap(i, j int)      { a[i], a[j] = a[j], a[i] }
-func (a SubgraphOrder) Less(i, j int) bool { return a[i].EstExecutionTime() > a[j].EstExecutionTime() }
-
 // Schedule actually performs scheduling and returns a slice containing mutually commutative
 // subgraphs.
 //
@@ -163,6 +156,6 @@ TransactionLoop:
 	// filtration.
 	outGraphs = outGraphs[1:]
 	// sort result in estimated execution time order, highest first
-	sort.Sort(SubgraphOrder(outGraphs))
+	sort.Sort(subgraphOrder(outGraphs))
 	return outGraphs
 }
