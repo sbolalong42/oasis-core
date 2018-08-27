@@ -22,7 +22,6 @@ var (
 	errStillWaiting      = errors.New("roothash/memory: still waiting for commits")
 	errInsufficientVotes = errors.New("roothash/memory: insufficient votes to finalize discrepancy resolution round")
 
-	_ api.Backend      = (*memoryRootHash)(nil)
 	_ cbor.Marshaler   = (*commitment)(nil)
 	_ cbor.Unmarshaler = (*commitment)(nil)
 )
