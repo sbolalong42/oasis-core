@@ -22,5 +22,5 @@ func TestStorageBolt(t *testing.T) {
 	require.NoError(t, err, "New()")
 	defer backend.Cleanup()
 
-	tester.StorageImplementationTest(t, backend, timeSource)
+	tester.StorageImplementationTest(t, backend, timeSource, true)
 }
