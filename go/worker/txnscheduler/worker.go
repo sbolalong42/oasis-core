@@ -9,6 +9,7 @@ import (
 	"github.com/oasislabs/ekiden/go/common/node"
 	workerCommon "github.com/oasislabs/ekiden/go/worker/common"
 	"github.com/oasislabs/ekiden/go/worker/compute"
+	computeCommittee "github.com/oasislabs/ekiden/go/worker/compute/committee"
 	"github.com/oasislabs/ekiden/go/worker/registration"
 	"github.com/oasislabs/ekiden/go/worker/txnscheduler/algorithm/api"
 	"github.com/oasislabs/ekiden/go/worker/txnscheduler/committee"
@@ -178,7 +179,10 @@ func (w *Worker) registerRuntime(cfg *Config, rtCfg *RuntimeConfig) error {
 
 	// Get other nodes from this runtime.
 	commonNode := w.commonWorker.GetRuntime(rtCfg.ID).GetNode()
-	computeNode := w.compute.GetRuntime(rtCfg.ID).GetNode()
+	var computeNode *computeCommittee.Node
+	if w.compute.Enabled() {
+		computeNode = w.compute.GetRuntime(rtCfg.ID).GetNode()
+	}
 
 	node, err := committee.NewNode(
 		commonNode,
