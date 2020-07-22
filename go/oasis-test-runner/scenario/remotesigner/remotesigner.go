@@ -38,7 +38,7 @@ func newRemoteSignerImpl(name string) *remoteSignerImpl {
 		logger: logging.GetLogger("scenario/" + fullName),
 		flags:  env.NewParameterFlagSet(fullName, flag.ContinueOnError),
 	}
-	sc.flags.String(cfgServerBinary, "oasis-remote-signer", "runtime binary")
+	sc.flags.String(cfgServerBinary, "oasis-remote-signer", "remote signer binary")
 
 	return sc
 }
