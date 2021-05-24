@@ -16,7 +16,7 @@ func TestOrderedQueue(t *testing.T) {
 
 func BenchmarkOrderedQueue(b *testing.B) {
 	queue := New(api.Config{
-		MaxPoolSize: 10,
+		MaxPoolSize: 1000,
 	})
 	tests.TxPoolImplementationBenchmarks(b, queue)
 }
