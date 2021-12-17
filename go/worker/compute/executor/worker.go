@@ -167,7 +167,6 @@ func (w *Worker) registerRuntime(commonNode *committeeCommon.Node) error {
 
 // New creates a new executor worker.
 func New(
-	dataDir string,
 	commonWorker *workerCommon.Worker,
 	registration *registration.Worker,
 ) (*Worker, error) {
